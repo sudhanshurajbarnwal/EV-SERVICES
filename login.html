@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EV Services</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main id="parent">
+        <!-- Left Side Card (Aapka existing code + thoda padding fix) -->
+        <div class="container">
+            <div>
+                <h3 style="color: #A8EA63; font-size: 18px;">EV SERVICES</h3>
+                <p class="kicker-light">FOR EVERY ELECTRIC VEHICLES</p>
+                
+                <div class="head1">
+                    <p>Your Next Charge.</p> 
+                    <p>Your Next Journey.</p>
+                </div>
+                <p class="sub-light">A community that keeps you moving.</p>
+            </div>
+
+            <div class="img-box">
+                <img src="Electric Toto Charging Station.png" alt="Charging Station">
+                <span class="badge-lime">MADE FOR EV, TOTO & E-RICKSHAW DRIVERS</span>
+            </div>
+        </div>
+
+        <!-- Right Side Form Panel: YAHAN NAYA FORM ADD KAREIN -->
+        <div class="container1">
+            
+            <!-- 1. Top Navigation Bar -->
+            <div class="top-nav">
+                <a href="index.html">← Back to home</a>
+                <a href="#">English / हिंदी</a>
+            </div>
+
+            <!-- 2. Login Form Box -->
+            <div class="form-box">
+                <p class="kicker-dark">WELCOME TO EV SERVICES</p>
+                <h2 class="welcome-title">Welcome Back!</h2>
+                <p class="sub-dark">Log in to find a charge or manage your charging point.</p>
+
+                <form action="role-selection.html" method="GET">
+                    <div class="input-group">
+                        <label for="email">Email or mobile number</label>
+                        <input type="text" id="email" placeholder="Enter your email or mobile number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="pass-wrap">
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="show-btn" onclick="togglePass()">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="forgot-wrap">
+                        <a href="#">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-dark"  onclick="login()">Log in →</button>
+                </form>
+
+                <div class="divider">or</div>
+
+                <button type="button" class="btn-outline">Log in with a one-time code</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Password Show/Hide Script -->
+    <script>
+        function togglePass() {
+            const pass = document.getElementById("password");
+            const btn = document.querySelector(".show-btn");
+            if (pass.type === "password") {
+                pass.type = "text";
+                btn.textContent = "Hide";
+            } else {
+                pass.type = "password";
+                btn.textContent = "Show";
+            }
+        }
+
+    function login() {
+
+     let email = document.getElementById("email").value;
+
+        // @ se pehle ka text extract
+        let name = email.split("@")[0];
+
+        // LocalStorage mein save
+        localStorage.setItem("userName", name);
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("isLogin", 'true');
+
+        // Dashboard par redirect
+        window.location.href = "role-selection.html";
+    }
+    </script>
+</body>
+</html>

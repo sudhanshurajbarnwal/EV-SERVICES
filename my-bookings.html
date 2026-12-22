@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings - EV SERVICES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="driver-style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </span>
+      EV SERVICES
+    </a>
+
+    <nav class="nav-links">
+      <a href="driver-dashboard.html">Dashboard</a>
+      <a href="find-chargers.html">Find Chargers</a>
+      <a href="my-bookings.html" class="active">My Bookings</a>
+      <a href="emergency-charging.html" class="nav-emergency">Emergency Help</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="find-chargers.html" class="btn-search-submit" style="text-decoration: none;">+ New Booking</a>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <div class="section-header">
+      <div>
+        <div class="title-with-tag">
+          <h1 class="welcome-title">My Charging Bookings</h1>
+          <span class="demo-tag">Sample / Demo Data</span>
+        </div>
+        <p class="section-sub">Manage your upcoming charging slots and view booking passcodes.</p>
+      </div>
+      <a href="charging-history.html" class="btn-location" style="text-decoration: none;">View Past History →</a>
+    </div>
+
+    <div class="chargers-grid" id="bookingsList"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="driver-dashboard.html">Dashboard</a>
+        <a href="find-chargers.html">Find Chargers</a>
+        <a href="emergency-charging.html">Emergency Help</a>
+        <a href="charging-history.html">Charging History</a>
+      </div>
+      <p class="copyright">© 2026 EV SERVICES. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const defaultBookings = [
+      {
+        bookingId: "BK-8921",
+        chargerId: "CP-101",
+        stationName: "Sharma Home EV & Toto Point",
+        location: "Station Road, Near Bus Stand",
+        date: "Today, 07 Dec 2026",
+        slot: "04:00 PM – 06:00 PM (2 hrs)",
+        amount: "₹70",
+        status: "Confirmed"
+      },
+      {
+        bookingId: "BK-8925",
+        chargerId: "CP-102",
+        stationName: "GreenVolt E-Rickshaw Hub",
+        location: "Bypass Crossing, Market Yard",
+        date: "Tomorrow, 08 Dec 2026",
+        slot: "01:00 PM – 03:00 PM (2 hrs)",
+        amount: "₹90",
+        status: "Upcoming"
+      }
+    ];
+
+    function loadBookings() {
+      const saved = JSON.parse(localStorage.getItem('ev_driver_bookings') || 'null');
+      const list = saved || defaultBookings;
+      const container = document.getElementById('bookingsList');
+
+      container.innerHTML = list.map((b, index) => `
+        <article class="charger-card">
+          <div class="charger-card-top">
+            <span class="status-badge ${b.status === 'Cancelled' ? 'status-unavailable' : 'status-available'}">
+              <span class="dot"></span> ${b.status}
+            </span>
+            <span class="rating-badge">ID: #${b.bookingId}</span>
+          </div>
+          <h3 class="charger-name">${b.stationName}</h3>
+          <p class="charger-loc">${b.location}</p>
+          <div class="charger-meta">
+            <div class="meta-item">
+              <span class="meta-label">DATE & TIME SLOT</span>
+              <span class="meta-value">${b.date} • ${b.slot}</span>
+            </div>
+            <div class="meta-item price-box">
+              <span class="meta-label">ESTIMATED</span>
+              <span class="meta-price">${b.amount}</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <a href="charger-details.html?id=${b.chargerId}" class="btn-card-primary">Station Details</a>
+            ${b.status !== 'Cancelled' ? `<button type="button" class="btn-card-secondary" style="cursor:pointer;" onclick="cancelBooking(${index})">Cancel Slot</button>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function cancelBooking(idx) {
+      if (!confirm('Cancel this charging slot booking?')) return;
+      const saved = JSON.parse(localStorage.getItem('ev_driver_bookings') || 'null') || defaultBookings;
+      saved[idx].status = 'Cancelled';
+      localStorage.setItem('ev_driver_bookings', JSON.stringify(saved));
+      loadBookings();
+    }
+
+    loadBookings();
+  </script>
+</body>
+</html>

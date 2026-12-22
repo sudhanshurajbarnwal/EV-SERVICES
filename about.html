@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - EV SERVICES | Find & Rent EV Point</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. CSS VARIABLES & RESET (THEME PALETTE)
+       ========================================= */
+    :root {
+      --bg-body: #F7F7F2;
+      --bg-white: #FFFFFF;
+      --bg-soft-green: #E8EDE0;
+      --bg-soft-blue: #E6EFFA;
+      --primary-green: #152418;
+      --primary-green-hover: #213625;
+      --accent-lime: #A8EA63;
+      --primary-blue: #1D4ED8;
+      --primary-blue-hover: #1E40AF;
+      --text-dark: #152418;
+      --text-muted: #58635A;
+      --border-light: #E4E6DF;
+      --shadow-soft: 0 12px 32px rgba(21, 36, 24, 0.05);
+      --shadow-hover: 0 20px 42px rgba(21, 36, 24, 0.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo-text {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* =========================================
+       2. HEADER / NAVIGATION BAR
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary-green);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background-color: var(--primary-green);
+      color: var(--accent-lime);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-green);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-auth {
+      background-color: var(--primary-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-auth:hover {
+      background-color: var(--primary-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px;
+      color: var(--primary-green);
+      cursor: pointer;
+    }
+
+    /* =========================================
+       3. HERO SECTION
+       ========================================= */
+    .hero-section {
+      background-color: var(--bg-body);
+      padding: 68px 0 80px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background-color: var(--bg-soft-green);
+      color: var(--primary-green);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      padding: 7px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 46px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--primary-green);
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-green {
+      background-color: var(--primary-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 15px 28px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary-green:hover {
+      background-color: var(--primary-green-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-illustration-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .hero-illustration-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* =========================================
+       4. WHO WE ARE, MISSION & VISION
+       ========================================= */
+    .story-section {
+      padding: 84px 0;
+      background-color: var(--bg-white);
+    }
+
+    .who-we-are-box {
+      max-width: 820px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--primary-blue);
+      background-color: var(--bg-soft-blue);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--primary-green);
+      margin-bottom: 16px;
+      letter-spacing: -0.6px;
+    }
+
+    .who-text {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .mv-card {
+      border-radius: 24px;
+      padding: 36px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mv-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .mission-card {
+      background-color: var(--bg-body);
+    }
+
+    .vision-card {
+      background-color: var(--bg-white);
+      border-color: #D5E3F7;
+    }
+
+    .mv-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .mv-icon.green {
+      background-color: var(--primary-green);
+      color: var(--accent-lime);
+    }
+
+    .mv-icon.blue {
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+    }
+
+    .mv-card h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--primary-green);
+    }
+
+    .mv-card p {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* =========================================
+       5. WHAT WE OFFER (4 SERVICE CARDS)
+       ========================================= */
+    .services-section {
+      padding: 84px 0;
+      background-color: var(--bg-body);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-center-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-center-header p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .offer-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary-green);
+    }
+
+    .offer-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .icon-forest {
+      background-color: var(--primary-green);
+      color: var(--accent-lime);
+    }
+
+    .icon-lime {
+      background-color: var(--accent-lime);
+      color: var(--primary-green);
+    }
+
+    .icon-blue {
+      background-color: var(--bg-soft-blue);
+      color: var(--primary-blue);
+    }
+
+    .icon-soft {
+      background-color: var(--bg-soft-green);
+      color: var(--primary-green);
+    }
+
+    .offer-card h3 {
+      font-size: 18.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary-green);
+    }
+
+    .offer-card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       6. WHY CHOOSE EV SERVICES?
+       ========================================= */
+    .why-section {
+      padding: 84px 0;
+      background-color: var(--bg-white);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background-color: var(--bg-body);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 24px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .why-item:hover {
+      transform: translateY(-4px);
+      background-color: var(--bg-white);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .why-check {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--accent-lime);
+      color: var(--primary-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .why-item h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary-green);
+      margin-bottom: 4px;
+    }
+
+    .why-item p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       7. CALL-TO-ACTION (CTA) SECTION
+       ========================================= */
+    .cta-wrapper {
+      padding: 20px 0 88px;
+      background-color: var(--bg-white);
+    }
+
+    .cta-banner {
+      background-color: var(--primary-green);
+      border-radius: 30px;
+      padding: 56px 44px;
+      text-align: center;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-badge {
+      display: inline-block;
+      background-color: var(--accent-lime);
+      color: var(--primary-green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .cta-banner h2 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.6px;
+    }
+
+    .cta-banner p {
+      font-size: 16.5px;
+      color: #C7D3C9;
+      max-width: 580px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta-driver {
+      background-color: var(--accent-lime);
+      color: var(--primary-green);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 30px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-cta-driver:hover {
+      background-color: #b8f377;
+      transform: translateY(-2px);
+    }
+
+    .btn-cta-owner {
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 15px 30px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-cta-owner:hover {
+      background-color: var(--primary-blue-hover);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       8. FOOTER
+       ========================================= */
+    .footer {
+      background-color: var(--bg-body);
+      border-top: 1px solid var(--border-light);
+      padding: 40px 0 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-green);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      color: var(--primary-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background-color: var(--primary-green);
+      color: var(--accent-lime);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       9. RESPONSIVE MEDIA QUERIES
+       ========================================= */
+    @media (max-width: 1024px) {
+      .offers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hero-title {
+        font-size: 36px;
+      }
+      .mv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 69px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-white);
+        flex-direction: column;
+        padding: 20px 28px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-soft);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+      .offers-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-banner {
+        padding: 40px 24px;
+      }
+      .cta-banner h2 {
+        font-size: 28px;
+      }
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       1. HEADER / NAVIGATION BAR
+       ========================================= -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="logo-text">EV SERVICES</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn-auth">Login / Sign Up ↗</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       2. HERO SECTION
+       ========================================= -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left Copy -->
+        <div>
+          <span class="pill-badge">ABOUT EV SERVICES • FIND & RENT EV POINT</span>
+          <h1 class="hero-title">Powering the Future of Electric Mobility</h1>
+          <p class="hero-subtitle">
+            Making EV charging easier, faster, and more accessible for everyone.
+          </p>
+          <div class="hero-buttons">
+            <a href="#what-we-offer" class="btn-primary-green">
+              Explore Our Services
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Custom Illustration: E-Rickshaw, EV & Charging Station -->
+        <div class="hero-illustration-card">
+          <svg viewBox="0 0 540 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Electric rickshaw, EV, and charging station illustration">
+            <!-- Soft Background Sky & Road -->
+            <rect width="540" height="340" rx="20" fill="#F7F7F2"/>
+            <circle cx="445" cy="68" r="34" fill="#A8EA63" fill-opacity="0.35"/>
+            <rect x="24" y="276" width="492" height="14" rx="7" fill="#DCE2D5"/>
+
+            <!-- Charging Station Pillar (Center) -->
+            <rect x="234" y="92" width="72" height="184" rx="14" fill="#152418"/>
+            <rect x="246" y="110" width="48" height="36" rx="8" fill="#A8EA63"/>
+            <!-- Lightning Bolt on Charger Screen -->
+            <path d="M273 116L263 129H270L267 140L277 127H270L273 116Z" fill="#152418"/>
+            <rect x="250" y="160" width="40" height="8" rx="4" fill="#324B37"/>
+            <rect x="250" y="176" width="28" height="8" rx="4" fill="#324B37"/>
+            <rect x="222" y="268" width="96" height="12" rx="6" fill="#213625"/>
+
+            <!-- Charging Cable Left (To E-Rickshaw / Toto) -->
+            <path d="M234 195H198C186 195 180 203 180 215V226C180 236 172 242 162 242H154" stroke="#152418" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Electric Rickshaw / Toto (Left) -->
+            <g>
+              <!-- Canopy Roof -->
+              <path d="M46 146C46 138.268 52.268 132 60 132H144C151.732 132 158 138.268 158 146V154H46V146Z" fill="#152418"/>
+              <!-- Pillars -->
+              <rect x="54" y="152" width="6" height="58" fill="#152418"/>
+              <rect x="104" y="152" width="6" height="58" fill="#152418"/>
+              <rect x="146" y="152" width="6" height="58" fill="#152418"/>
+              <!-- Passenger Cabin & Body -->
+              <path d="M42 206H160V248C160 253.523 155.523 258 150 258H52C46.4772 258 42 253.523 42 248V206Z" fill="#23472B"/>
+              <rect x="52" y="216" width="98" height="14" rx="7" fill="#A8EA63"/>
+              <!-- Wheels -->
+              <circle cx="66" cy="262" r="20" fill="#152418"/>
+              <circle cx="66" cy="262" r="8" fill="#F7F7F2"/>
+              <circle cx="138" cy="262" r="20" fill="#152418"/>
+              <circle cx="138" cy="262" r="8" fill="#F7F7F2"/>
+            </g>
+
+            <!-- Charging Cable Right (To Electric Car) -->
+            <path d="M306 195H336C346 195 352 202 352 212V226C352 235 358 240 368 240H374" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Electric Car (Right) -->
+            <g>
+              <path d="M386 196C392 178 404 170 422 170H468C484 170 494 178 500 196L510 204C514 208 516 213 516 219V246C516 252.627 510.627 258 504 258H380C373.373 258 368 252.627 368 246V216C368 206 375 199 386 196Z" fill="#1D4ED8"/>
+              <!-- Car Windows -->
+              <path d="M402 196L410 178H440V196H402Z" fill="#DBEAFE"/>
+              <path d="M448 178H474L484 196H448V178Z" fill="#DBEAFE"/>
+              <!-- Car Wheels -->
+              <circle cx="404" cy="262" r="20" fill="#152418"/>
+              <circle cx="404" cy="262" r="8" fill="#F7F7F2"/>
+              <circle cx="482" cy="262" r="20" fill="#152418"/>
+              <circle cx="482" cy="262" r="8" fill="#F7F7F2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       3, 4 & 5. WHO WE ARE, MISSION & VISION
+       ========================================= -->
+  <section class="story-section" id="who-we-are">
+    <div class="container">
+      <!-- Who We Are -->
+      <div class="who-we-are-box">
+        <span class="section-tag">OUR STORY</span>
+        <h2 class="section-heading">Who We Are</h2>
+        <p class="who-text">
+          EV SERVICES is a digital platform created to connect electric vehicle drivers with nearby charging facilities. Our goal is to make charging convenient by helping drivers discover available charging points and allowing charging point owners to earn extra income by sharing their facilities.
+        </p>
+      </div>
+
+      <!-- Mission & Vision Cards -->
+      <div class="mv-grid">
+        <!-- Our Mission -->
+        <article class="mv-card mission-card">
+          <div class="mv-icon green">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="6"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </div>
+          <h3>Our Mission</h3>
+          <p>
+            To make EV charging accessible, convenient, and affordable by connecting drivers with public and private charging facilities.
+          </p>
+        </article>
+
+        <!-- Our Vision -->
+        <article class="mv-card vision-card">
+          <div class="mv-icon blue">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <h3>Our Vision</h3>
+          <p>
+            To build a connected electric mobility ecosystem where finding and accessing charging facilities is simple for every EV driver.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       6. WHAT WE OFFER (4 SERVICE CARDS)
+       ========================================= -->
+  <section class="services-section" id="what-we-offer">
+    <div class="container">
+      <div class="section-center-header">
+        <span class="pill-badge">PLATFORM FEATURES</span>
+        <h2 class="section-heading">What We Offer</h2>
+        <p>Built for daily Toto and E-rickshaw drivers as well as home and shop charger owners.</p>
+      </div>
+
+      <div class="offers-grid">
+        <!-- Service 1 -->
+        <article class="offer-card">
+          <div class="offer-icon icon-forest">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h3>Find Nearby Charging Points</h3>
+          <p>Discover nearby public and private charging facilities.</p>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="offer-card">
+          <div class="offer-icon icon-lime">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3>Emergency Charging Support</h3>
+          <p>Find charging assistance when your vehicle battery is low.</p>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="offer-card">
+          <div class="offer-icon icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <h3>Rent Your Charging Point</h3>
+          <p>Allow owners to list their charging facilities and earn additional income.</p>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="offer-card">
+          <div class="offer-icon icon-soft">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <h3>Easy Booking System</h3>
+          <p>Check availability, compare prices, and book charging time slots.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       7. WHY CHOOSE EV SERVICES?
+       ========================================= -->
+  <section class="why-section" id="why-choose-us">
+    <div class="container">
+      <div class="section-center-header">
+        <span class="section-tag">WHY EV SERVICES</span>
+        <h2 class="section-heading">Why Choose EV SERVICES?</h2>
+        <p>A reliable community-powered charging network tailored for everyday electric mobility.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>Easy charging point discovery.</h4>
+            <p>Quickly locate verified sockets along your route.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>Convenient booking.</h4>
+            <p>Reserve time slots ahead so you never wait in long queues.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>Transparent pricing.</h4>
+            <p>See exact hourly rates upfront before visiting any station.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>Public and private charging options.</h4>
+            <p>Access both commercial stations and local home or shop points.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>Support for EV, Toto, and E-rickshaw drivers.</h4>
+            <p>Filter points specifically compatible with 15A and E-rickshaw chargers.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-check">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>Additional earning opportunities for charging point owners.</h4>
+            <p>Turn your idle home or shop power outlet into steady monthly income.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       8. CALL-TO-ACTION (CTA) SECTION
+       ========================================= -->
+  <section class="cta-wrapper" id="contact">
+    <div class="container">
+      <div class="cta-banner">
+        <span class="cta-badge">GET STARTED TODAY</span>
+        <h2>Join the EV Charging Revolution</h2>
+        <p>
+          Whether you are an EV driver or a charging point owner, EV SERVICES is here to connect you.
+        </p>
+        <div class="cta-buttons">
+          <a href="driver-dashboard.html" class="btn-cta-driver" onclick="localStorage.setItem('ev_user_role', 'driver')">
+            Join as Driver →
+          </a>
+          <a href="role-selection.html" class="btn-cta-owner" onclick="localStorage.setItem('ev_user_role', 'owner')">
+            Become a Charging Point Owner →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       9. FOOTER
+       ========================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <span class="logo-text">EV SERVICES</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="about.html">About Us</a>
+          <a href="#contact">Contact Us</a>
+          <a href="#privacy" onclick="showInfoModal('Privacy Policy')">Privacy Policy</a>
+          <a href="#terms" onclick="showInfoModal('Terms & Conditions')">Terms & Conditions</a>
+        </div>
+
+        <!-- Social Media Icons -->
+        <div class="social-links">
+          <a href="#facebook" class="social-btn" aria-label="Facebook" title="Facebook">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#instagram" class="social-btn" aria-label="Instagram" title="Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#twitter" class="social-btn" aria-label="X / Twitter" title="Twitter">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+            </svg>
+          </a>
+          <a href="#linkedin" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © 2026 EV SERVICES. All rights reserved.</p>
+        <p>Find & Rent EV Point — Built for EV, Toto & E-Rickshaw Communities.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       10. VANILLA JAVASCRIPT INTERACTIVITY
+       ========================================= -->
+  <script>
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Footer legal links feedback
+    function showInfoModal(title) {
+      alert(title + ' — EV SERVICES ensures transparent pricing, verified charging hosts, and secure bookings for all drivers and owners.');
+    }
+  </script>
+
+</body>
+</html>

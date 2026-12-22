@@ -1,0 +1,405 @@
+:root {
+  /* Previous Theme Colors */
+  --bg-main: #F7F7F2;
+  --bg-card: #FFFFFF;
+  --primary-green: #152418;
+  --primary-green-hover: #213625;
+  --accent-lime: #A8EA63;
+  --badge-green-bg: #E8EDE0;
+  
+  /* Owner Blue Accent */
+  --primary-blue: #1D4ED8;
+  --primary-blue-hover: #1E40AF;
+  --badge-blue-bg: #E6EFFA;
+
+  /* Neutrals */
+  --text-dark: #152418;
+  --text-muted: #58635A;
+  --border-light: #E4E6DF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 1. Navbar */
+.navbar {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.4px;
+  color: var(--primary-green);
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  background-color: var(--primary-green);
+  color: var(--accent-lime);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+.profile-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(21, 36, 24, 0.04);
+}
+
+.profile-btn:hover {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+}
+
+/* 2. Main Section */
+.main-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 28px 32px 56px;
+  overflow: hidden;
+}
+
+.bg-illustration {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1060px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.step-badge {
+  display: inline-block;
+  background-color: var(--badge-green-bg);
+  color: #3E5438;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.main-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: -0.8px;
+  margin-bottom: 10px;
+}
+
+.main-subtitle {
+  font-size: 16.5px;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* 3. Role Selection Cards */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.role-card {
+  background-color: var(--bg-card);
+  border-radius: 26px;
+  padding: 34px;
+  border: 1.5px solid var(--border-light);
+  box-shadow: 0 12px 32px rgba(21, 36, 24, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(21, 36, 24, 0.09);
+}
+
+.driver-card:hover {
+  border-color: #2E6F40;
+}
+
+.owner-card:hover {
+  border-color: var(--primary-blue);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.role-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 6px 12px;
+  border-radius: 50px;
+}
+
+.driver-pill {
+  background-color: var(--badge-green-bg);
+  color: var(--primary-green);
+}
+
+.owner-pill {
+  background-color: var(--badge-blue-bg);
+  color: var(--primary-blue);
+}
+
+.illustration-box {
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.card-desc {
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 32px;
+  padding-top: 18px;
+  border-top: 1px solid #F0F2EC;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.check-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.driver-check {
+  background-color: var(--accent-lime);
+  color: var(--primary-green);
+}
+
+.owner-check {
+  background-color: var(--badge-blue-bg);
+  color: var(--primary-blue);
+}
+
+/* Action Buttons */
+.btn-role {
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 50px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-role .arrow {
+  transition: transform 0.2s ease;
+}
+
+.btn-role:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn-driver {
+  background-color: var(--primary-green);
+}
+
+.btn-driver:hover {
+  background-color: var(--primary-green-hover);
+}
+
+.btn-owner {
+  background-color: var(--primary-blue);
+}
+
+.btn-owner:hover {
+  background-color: var(--primary-blue-hover);
+}
+
+/* 4. Footer */
+.footer {
+  border-top: 1px solid var(--border-light);
+  padding: 22px 32px;
+  background-color: var(--bg-main);
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--text-dark);
+}
+
+.copyright {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 860px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .main-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .main-wrapper {
+    padding: 20px 20px 40px;
+  }
+  .role-card {
+    padding: 24px;
+  }
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-links {
+    justify-content: center;
+    gap: 18px;
+  }
+}

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV SERVICES - Find a Charge. Rent a Point.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #F7F7F2;
+      --bg-card: #FFFFFF;
+      --bg-input: #F6F6F1;
+      --bg-badge-light: #E8EDE0;
+      --bg-btn-secondary: #ECEEE4;
+      --accent-lime: #A8EA63;
+      --primary-dark: #152418;
+      --primary-dark-hover: #213625;
+      --text-main: #152418;
+      --text-muted: #58635A;
+      --text-orange: #8B4A1C;
+      --border-light: #E5E7E0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Navbar */
+    .navbar {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .login-link {
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .btn-pill-dark {
+      background-color: var(--primary-dark);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-pill-dark:hover {
+      background-color: var(--primary-dark-hover);
+    }
+
+    /* Hero Section */
+    .hero-container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 24px auto 40px;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .top-pill {
+      display: inline-block;
+      background-color: var(--bg-badge-light);
+      color: #3E5438;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 7px 14px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -1.2px;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 470px;
+      margin-bottom: 32px;
+    }
+
+    /* Search Widget Card */
+    .search-card {
+      background-color: var(--bg-card);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(21, 36, 24, 0.04);
+      border: 1px solid rgba(0,0,0,0.03);
+      max-width: 580px;
+      margin-bottom: 18px;
+    }
+
+    .search-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .input-box {
+      background-color: var(--bg-input);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-box label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #7A827B;
+      text-transform: uppercase;
+    }
+
+    .input-box input,
+    .input-box select {
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary-dark);
+      outline: none;
+      width: 100%;
+    }
+
+    .input-box input::placeholder {
+      color: #4A544C;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-search-primary {
+      background-color: var(--primary-dark);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-search-primary:hover {
+      background-color: var(--primary-dark-hover);
+    }
+
+    .btn-search-secondary {
+      background-color: var(--bg-btn-secondary);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 50px;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-search-secondary:hover {
+      background-color: #E0E3D5;
+    }
+
+    .voice-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .emergency-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-orange);
+      text-decoration: none;
+    }
+
+    .emergency-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Right Side Image Card */
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      height: 540px;
+      background-color: #DDE2D5;
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .floating-overlay-card {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    .lime-badge {
+      display: inline-block;
+      background-color: var(--accent-lime);
+      color: var(--primary-dark);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .floating-overlay-card p {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    /* Footer Trust Bar */
+    .trust-bar {
+      border-top: 1px solid var(--border-light);
+      padding: 22px 32px;
+      background-color: var(--bg-main);
+    }
+
+    .trust-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font: weight 10px;;
+      color: var(--text-main);
+    }
+
+    .trust-item span.check {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-title {
+        font-size: 40px;
+      }
+      .hero-image-wrapper {
+        height: 420px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 16px 20px;
+      }
+      .hero-container {
+        padding: 0 20px;
+      }
+      .input-grid, .button-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-title {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <a href="#" class="logo">EV SERVICES</a>
+    
+    <nav class="nav-links">
+      <a href="#">Find a point</a>
+      <a href="#">Toto driver mode</a>
+      <a href="about.html/#what-we-offer">How it works</a>
+      <!-- <a href="#">English / हिंदी</a> -->
+    </nav>
+
+    <div class="nav-actions">
+      <a  id="login" class="login-link" onclick="logClick()">Log in</a>
+      <a href="#" class="btn-pill-dark" onclick="listing()">List your point ↗</a>
+    </div>
+  </header>
+
+  <!-- Main Hero Section -->
+  <main class="hero-container">
+    <!-- Left Column -->
+    <div class="hero-content">
+      <span class="top-pill">MADE FOR EV, TOTO & E-RICKSHAW DRIVERS</span>
+      
+      <h1 class="hero-title">
+        Find a Charge.<br>
+        Rent a Point.<br>
+        Earn from Your Charger.
+      </h1>
+      
+      <p class="hero-subtitle">
+        Nearby charging for your next trip. Extra income from your own charging point. One community, moving together.
+      </p>
+
+      <!-- Search Card -->
+      <div class="search-card">
+        <div class="search-card-title">Where do you need a charge?</div>
+        
+        <div class="input-grid">
+          <div class="input-box">
+            <label for="location">YOUR LOCATION</label>
+            <input type="text" id="location" placeholder="Enter area or use my location">
+          </div>
+          
+          <div class="input-box">
+            <label for="vehicle">YOUR VEHICLE</label>
+            <select id="vehicle">
+              <option value="">Select model & charger</option>
+              <option value="e-rickshaw">E-Rickshaw / Toto (15A Socket)</option>
+              <option value="2w-ev">Electric Scooter / Bike</option>
+              <option value="3w-cargo">E-Cargo Loader</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="button-grid">
+          <button class="btn-search-primary">Find charging points ↗</button>
+          <button class="btn-search-secondary">Search by voice</button>
+        </div>
+      </div>
+
+      <p class="voice-hint">Try in Hindi: “Mere paas charging point dikhao.”</p>
+      
+      <a href="#" class="emergency-link">Low battery? Send an emergency request →</a>
+    </div>
+
+    <!-- Right Column (Image + Floating Card) -->
+    <div class="hero-image-wrapper">
+      <!-- Apni E-Rickshaw wali image ka path yahan dalein -->
+      <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1000&q=80" alt="E-Rickshaw Charging Point">
+      
+      <div class="floating-overlay-card">
+        <span class="lime-badge">TOTO DRIVER MODE</span>
+        <p>Find a point that fits your vehicle.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Feature Bar -->
+  <footer class="trust-bar">
+    <div class="trust-container">
+      <div class="trust-item"><span class="check">✓</span> Compatible options first</div>
+      <div class="trust-item"><span class="check">✓</span> Prices & time slots upfront</div>
+      <div class="trust-item"><span class="check">✓</span> Call the owner before visiting</div>
+      <div class="trust-item"><span class="check">✓</span> Earn from your own charger</div>
+    </div>
+  </footer>
+
+
+  <script>
+    // login local auth via self 
+
+    function isLoggedIn() {
+      const raw = (localStorage.getItem("isLogin") || "").trim().toLowerCase();
+      return raw === "true" || raw === "1" || raw === "yes";
+    }
+
+    function updateLoginLinks() {
+      const label = isLoggedIn() ? "Dashboard" : "Log in";
+        document.querySelectorAll(".login-link").forEach((el) => {
+       el.textContent = label;
+      });
+    }
+
+      window.addEventListener("DOMContentLoaded", updateLoginLinks);
+      window.addEventListener("pageshow", updateLoginLinks);
+      window.addEventListener("storage", updateLoginLinks);
+
+    
+
+    function logClick(){
+      if(localStorage.getItem("isLogin")){
+        if(localStorage.getItem("role")=="driver"){
+          window.location.href = 'driver-dashboard.html';
+        } else if(localStorage.getItem("role")=="owner"){
+          window.location.href = 'owner-dashboard.html';
+        } 
+       
+      } else{
+        window.location.href = 'login.html';
+      }
+    }
+
+    function listing(){
+      if(localStorage.getItem("role")=="owner"){
+        goToPointModal()
+        //window.location.href = 'owner-dashboard.html/#openPointModal';
+      } else{
+        alert("You are Not Listed as Charging Point Owner");
+      }
+    }
+
+
+    function goToPointModal() {
+    window.location.href = "owner-dashboard.html?modal=point#team";
+  }
+
+    window.onload = checkLogin();
+  </script>
+</body>
+</html>

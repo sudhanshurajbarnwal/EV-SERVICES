@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Charging Help - EV SERVICES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="driver-style.css">
+  <style>
+    .sos-box {
+      background-color: #FFFFFF;
+      border: 1.5px solid #F59E0B;
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 28px rgba(180, 83, 9, 0.08);
+    }
+    .sos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .sos-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-main);
+      font-size: 14px;
+      outline: none;
+    }
+    .alert-success {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background-color: #DCFCE7;
+      color: #166534;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    @media (max-width: 768px) {
+      .sos-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </span>
+      EV SERVICES
+    </a>
+
+    <nav class="nav-links">
+      <a href="driver-dashboard.html">Dashboard</a>
+      <a href="find-chargers.html">Find Chargers</a>
+      <a href="my-bookings.html">My Bookings</a>
+      <a href="emergency-charging.html" class="active nav-emergency">Emergency Help</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="driver-dashboard.html" class="btn-location">← Back to Dashboard</a>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="sos-box">
+      <span class="demo-tag">URGENT BATTERY ASSISTANCE</span>
+      <h1 class="welcome-title" style="margin-top: 10px;">Send Emergency Charging Request</h1>
+      <p class="welcome-subtitle">Broadcast your location to nearby verified owners with open 15A / fast sockets.</p>
+
+      <form onsubmit="sendEmergencyAlert(event)">
+        <div class="sos-grid">
+          <input type="text" class="sos-input" id="sosLoc" placeholder="Your landmark / road name" value="Near Station Road Chowk" required>
+          <select class="sos-input" id="sosVehicle">
+            <option value="E-Rickshaw / Toto">E-Rickshaw / Toto</option>
+            <option value="2-Wheeler EV">Electric Scooter / Bike</option>
+            <option value="E-Cargo Loader">E-Cargo Loader</option>
+          </select>
+          <input type="tel" class="sos-input" id="sosPhone" placeholder="Your mobile number" required>
+        </div>
+        <button type="submit" class="btn-card-amber" style="max-width: 280px; border: none; cursor: pointer;">
+          ⚡ Send Priority SOS Request
+        </button>
+      </form>
+
+      <div class="alert-success" id="sosSuccess">
+        ✓ Emergency request sent! Nearby host "Sharma Home EV Point (0.8 km)" has been alerted. You can also call them directly below.
+      </div>
+    </section>
+
+    <section class="nearby-section">
+      <div class="section-header">
+        <div>
+          <div class="title-with-tag">
+            <h2>Instant Backup Points Open Now</h2>
+            <span class="demo-tag">Sample / Demo Data</span>
+          </div>
+          <p class="section-sub">Owners accepting walk-in emergency charging without advance slot wait.</p>
+        </div>
+      </div>
+
+      <div class="chargers-grid">
+        <article class="charger-card">
+          <div class="charger-card-top">
+            <span class="status-badge status-available"><span class="dot"></span> Open for Emergency</span>
+            <span class="rating-badge">0.8 km away</span>
+          </div>
+          <h3 class="charger-name">Sharma Home EV & Toto Point</h3>
+          <p class="charger-loc">Station Road, Near Bus Stand • Host: Rajesh Sharma</p>
+          <div class="charger-meta">
+            <div class="meta-item">
+              <span class="meta-label">SOCKET TYPE</span>
+              <span class="meta-value">15A Heavy Duty + Extension</span>
+            </div>
+            <div class="meta-item price-box">
+              <span class="meta-label">RATE</span>
+              <span class="meta-price">₹35 / hr</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <a href="tel:+919876543210" class="btn-card-primary">Call Owner</a>
+            <a href="charger-details.html?id=CP-101" class="btn-card-secondary">View Details</a>
+          </div>
+        </article>
+
+        <article class="charger-card">
+          <div class="charger-card-top">
+            <span class="status-badge status-available"><span class="dot"></span> Open for Emergency</span>
+            <span class="rating-badge">1.4 km away</span>
+          </div>
+          <h3 class="charger-name">GreenVolt E-Rickshaw Hub</h3>
+          <p class="charger-loc">Bypass Crossing, Market Yard • 24/7 Attendant</p>
+          <div class="charger-meta">
+            <div class="meta-item">
+              <span class="meta-label">SOCKET TYPE</span>
+              <span class="meta-value">3.3kW Fast + 3-Pin</span>
+            </div>
+            <div class="meta-item price-box">
+              <span class="meta-label">RATE</span>
+              <span class="meta-price">₹45 / hr</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <a href="tel:+919876543211" class="btn-card-primary">Call Owner</a>
+            <a href="charger-details.html?id=CP-102" class="btn-card-secondary">View Details</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="driver-dashboard.html">Dashboard</a>
+        <a href="find-chargers.html">Find Chargers</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a href="charging-history.html">Charging History</a>
+      </div>
+      <p class="copyright">© 2026 EV SERVICES. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function sendEmergencyAlert(e) {
+      e.preventDefault();
+      document.getElementById('sosSuccess').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

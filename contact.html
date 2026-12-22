@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - EV SERVICES | Find & Rent EV Point</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. CSS VARIABLES & RESET (THEME PALETTE)
+       ========================================= */
+    :root {
+      --bg-body: #F7F7F2;
+      --bg-white: #FFFFFF;
+      --bg-soft-green: #E8EDE0;
+      --bg-soft-blue: #E6EFFA;
+      --primary-green: #152418;
+      --primary-green-hover: #213625;
+      --accent-lime: #A8EA63;
+      --primary-blue: #1D4ED8;
+      --primary-blue-hover: #1E40AF;
+      --text-dark: #152418;
+      --text-muted: #58635A;
+      --border-light: #E4E6DF;
+      --error-red: #DC2626;
+      --error-bg: #FEF2F2;
+      --success-green: #166534;
+      --success-bg: #DCFCE7;
+      --shadow-soft: 0 12px 32px rgba(21, 36, 24, 0.05);
+      --shadow-hover: 0 20px 42px rgba(21, 36, 24, 0.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo-text {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* =========================================
+       2. HEADER / NAVIGATION BAR
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary-green);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background-color: var(--primary-green);
+      color: var(--accent-lime);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-green);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-auth {
+      background-color: var(--primary-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-auth:hover {
+      background-color: var(--primary-green-hover);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px;
+      color: var(--primary-green);
+      cursor: pointer;
+    }
+
+    /* =========================================
+       3. HERO SECTION
+       ========================================= */
+    .hero-section {
+      background-color: var(--bg-body);
+      padding: 64px 0 76px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background-color: var(--bg-soft-green);
+      color: var(--primary-green);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      padding: 7px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 46px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--primary-green);
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+
+    .hero-quick-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-green {
+      background-color: var(--primary-green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 14px 26px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary-green:hover {
+      background-color: var(--primary-green-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-pill {
+      background-color: var(--bg-white);
+      color: var(--primary-green);
+      border: 1px solid var(--border-light);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 50px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-outline-pill:hover {
+      background-color: var(--bg-soft-green);
+    }
+
+    .hero-illustration-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-illustration-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* =========================================
+       4. CONTACT INFORMATION CARDS (4 CARDS)
+       ========================================= */
+    .info-section {
+      padding: 76px 0 40px;
+      background-color: var(--bg-white);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary-green);
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .icon-forest {
+      background-color: var(--primary-green);
+      color: var(--accent-lime);
+    }
+
+    .icon-blue {
+      background-color: var(--bg-soft-blue);
+      color: var(--primary-blue);
+    }
+
+    .icon-lime {
+      background-color: var(--accent-lime);
+      color: var(--primary-green);
+    }
+
+    .icon-soft {
+      background-color: var(--bg-soft-green);
+      color: var(--primary-green);
+    }
+
+    .info-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-green);
+      margin-bottom: 8px;
+    }
+
+    .info-main-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .info-sub-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--bg-body);
+      padding: 4px 10px;
+      border-radius: 50px;
+      margin-top: 4px;
+    }
+
+    /* =========================================
+       5. CONTACT FORM & FAQ TWO-COLUMN SECTION
+       ========================================= */
+    .contact-main-section {
+      padding: 48px 0 84px;
+      background-color: var(--bg-white);
+    }
+
+    .contact-split-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .form-card {
+      background-color: var(--bg-body);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--primary-blue);
+      background-color: var(--bg-soft-blue);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .card-heading {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-green);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .demo-notice {
+      font-size: 13px;
+      color: var(--text-muted);
+      background-color: var(--bg-white);
+      border: 1px dashed #CBD2C4;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary-green);
+      margin-bottom: 7px;
+    }
+
+    .form-group label span.req {
+      color: var(--error-red);
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-green);
+      box-shadow: 0 0 0 3px rgba(21, 36, 24, 0.08);
+    }
+
+    .form-control.input-error {
+      border-color: var(--error-red);
+      background-color: var(--error-bg);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Radio / Pill Selector for User Type */
+    .user-type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .user-type-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .user-type-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .user-type-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .user-type-option input:checked + .user-type-label {
+      border-color: var(--primary-green);
+      background-color: var(--bg-soft-green);
+      color: var(--primary-green);
+    }
+
+    .error-text {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--error-red);
+      margin-top: 6px;
+    }
+
+    .error-text.visible {
+      display: block;
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 54px;
+      background-color: var(--primary-green);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 50px;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--primary-green-hover);
+      transform: translateY(-2px);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background-color: var(--success-bg);
+      color: var(--success-green);
+      border: 1px solid #86EFAC;
+    }
+
+    .form-feedback.error {
+      display: block;
+      background-color: var(--error-bg);
+      color: var(--error-red);
+      border: 1px solid #FECACA;
+    }
+
+    /* =========================================
+       6. FAQ ACCORDION SECTION
+       ========================================= */
+    .faq-wrapper {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .faq-subtitle {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      background-color: var(--bg-body);
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .faq-item.active {
+      background-color: var(--bg-white);
+      border-color: var(--primary-green);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary-green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-green);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      background-color: var(--accent-lime);
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 20px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 220px;
+      padding: 0 20px 18px;
+    }
+
+    /* =========================================
+       7. MAP / LOCATION SECTION
+       ========================================= */
+    .map-section {
+      padding: 72px 0 88px;
+      background-color: var(--bg-body);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .map-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    .map-header p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .map-card {
+      position: relative;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      height: 360px;
+    }
+
+    .map-visual {
+      width: 100%;
+      height: 100%;
+      background-color: #EBF0E5;
+      background-image:
+        linear-gradient(to right, rgba(21, 36, 24, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(21, 36, 24, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .map-visual svg.roads {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .location-pin-card {
+      position: relative;
+      z-index: 2;
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--primary-green);
+      border-radius: 22px;
+      padding: 24px 30px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(21, 36, 24, 0.14);
+      max-width: 360px;
+    }
+
+    .pin-pulse {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--primary-green);
+      color: var(--accent-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      box-shadow: 0 0 0 8px rgba(168, 234, 99, 0.35);
+    }
+
+    .location-pin-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-green);
+      margin-bottom: 4px;
+    }
+
+    .location-pin-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .demo-map-badge {
+      display: inline-block;
+      background-color: var(--bg-soft-blue);
+      color: var(--primary-blue);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    /* =========================================
+       8. FOOTER
+       ========================================= */
+    .footer {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+      padding: 40px 0 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-green);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--bg-body);
+      border: 1px solid var(--border-light);
+      color: var(--primary-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background-color: var(--primary-green);
+      color: var(--accent-lime);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       9. RESPONSIVE MEDIA QUERIES
+       ========================================= */
+    @media (max-width: 1024px) {
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hero-title {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 69px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-white);
+        flex-direction: column;
+        padding: 20px 28px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-soft);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: flex;
+      }
+      .info-grid,
+      .form-row-2,
+      .user-type-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-card,
+      .faq-wrapper {
+        padding: 24px 20px;
+      }
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       1. HEADER / NAVIGATION BAR
+       ========================================= -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span class="logo-text">EV SERVICES</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html" class="active">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn-auth">Login / Sign Up ↗</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================
+       2. HERO SECTION
+       ========================================= -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="pill-badge">SUPPORT & HELP DESK</span>
+          <h1 class="hero-title">Get in Touch With Us</h1>
+          <p class="hero-subtitle">
+            Have a question, suggestion, or need assistance? We are here to help you.
+          </p>
+          <div class="hero-quick-links">
+            <a href="#contact-form" class="btn-primary-green">Send Us a Message ↓</a>
+            <a href="#faq-section" class="btn-outline-pill">Browse FAQs</a>
+          </div>
+        </div>
+
+        <!-- Modern EV Charging & Support Illustration -->
+        <div class="hero-illustration-card">
+          <svg viewBox="0 0 520 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EV charging support illustration">
+            <rect width="520" height="310" rx="20" fill="#F7F7F2"/>
+            <!-- Decorative Rings -->
+            <circle cx="260" cy="155" r="118" stroke="#DCE2D5" stroke-width="2" stroke-dasharray="6 6"/>
+            <circle cx="260" cy="155" r="82" fill="#E8EDE0"/>
+
+            <!-- Charging Station Unit -->
+            <rect x="216" y="64" width="88" height="178" rx="16" fill="#152418"/>
+            <rect x="230" y="82" width="60" height="44" rx="10" fill="#A8EA63"/>
+            <!-- Charging Bolt -->
+            <path d="M263 90L251 106H259L256 118L268 102H260L263 90Z" fill="#152418"/>
+            <rect x="234" y="142" width="52" height="8" rx="4" fill="#324B37"/>
+            <rect x="234" y="158" width="36" height="8" rx="4" fill="#324B37"/>
+            <rect x="200" y="238" width="120" height="14" rx="7" fill="#213625"/>
+
+            <!-- Left Support Chat Bubble -->
+            <rect x="52" y="76" width="136" height="68" rx="16" fill="#FFFFFF" stroke="#E4E6DF" stroke-width="2"/>
+            <circle cx="78" cy="110" r="14" fill="#1D4ED8"/>
+            <path d="M73 110H83M78 105V115" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="102" y="98" width="68" height="8" rx="4" fill="#152418"/>
+            <rect x="102" y="114" width="48" height="8" rx="4" fill="#A8EA63"/>
+
+            <!-- Right EV Plug & Battery Card -->
+            <rect x="332" y="146" width="138" height="74" rx="16" fill="#FFFFFF" stroke="#E4E6DF" stroke-width="2"/>
+            <rect x="348" y="166" width="38" height="22" rx="6" stroke="#152418" stroke-width="2.5"/>
+            <rect x="386" y="172" width="4" height="10" rx="2" fill="#152418"/>
+            <rect x="352" y="170" width="24" height="14" rx="3" fill="#A8EA63"/>
+            <rect x="402" y="168" width="52" height="8" rx="4" fill="#152418"/>
+            <rect x="402" y="182" width="36" height="8" rx="4" fill="#58635A"/>
+
+            <!-- Cable Connecting Charger to Right Card -->
+            <path d="M304 184H332" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       3. CONTACT INFORMATION CARDS (4 CARDS)
+       ========================================= -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <!-- Card 1: Email Support -->
+        <article class="info-card">
+          <div class="info-icon icon-forest">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <h3>Email Support</h3>
+          <p class="info-main-text">support@evservices.com</p>
+          <span class="info-sub-label">24/7 Ticket Response</span>
+        </article>
+
+        <!-- Card 2: Phone Support -->
+        <article class="info-card">
+          <div class="info-icon icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <h3>Phone Support</h3>
+          <p class="info-main-text">+91 XXXXX XXXXX</p>
+          <span class="info-sub-label">Demo contact number</span>
+        </article>
+
+        <!-- Card 3: Office Address -->
+        <article class="info-card">
+          <div class="info-icon icon-lime">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h3>Office Address</h3>
+          <p class="info-main-text">Patna, Bihar, India</p>
+          <span class="info-sub-label">Demo address</span>
+        </article>
+
+        <!-- Card 4: Working Hours -->
+        <article class="info-card">
+          <div class="info-icon icon-soft">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3>Working Hours</h3>
+          <p class="info-main-text">Monday – Saturday</p>
+          <span class="info-sub-label">9:00 AM – 6:00 PM</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       4, 5 & 6. CONTACT FORM + FAQ SECTION
+       ========================================= -->
+  <section class="contact-main-section" id="contact-form">
+    <div class="container">
+      <div class="contact-split-grid">
+
+        <!-- Left Column: Contact Form -->
+        <div class="form-card">
+          <span class="section-tag">DIRECT INQUIRY</span>
+          <h2 class="card-heading">Send Us a Message</h2>
+          <p class="demo-notice">
+            <strong>Demo Form Notice:</strong> This is a frontend demo form. Messages are validated in your browser and are not actually sent unless a backend or email service is connected.
+          </p>
+
+          <form id="contactForm" novalidate>
+            <!-- Full Name -->
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
+              <span class="error-text" id="nameError">Please enter your full name (at least 2 characters).</span>
+            </div>
+
+            <!-- Email & Mobile Row -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="emailAddress">Email Address <span class="req">*</span></label>
+                <input type="email" id="emailAddress" class="form-control" placeholder="you@example.com" required>
+                <span class="error-text" id="emailError">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="mobileNumber">Mobile Number <span class="req">*</span></label>
+                <input type="tel" id="mobileNumber" class="form-control" placeholder="10-digit mobile number" maxlength="15" required>
+                <span class="error-text" id="mobileError">Please enter a valid 10-digit mobile number.</span>
+              </div>
+            </div>
+
+            <!-- Subject Dropdown -->
+            <div class="form-group">
+              <label for="subjectSelect">Subject <span class="req">*</span></label>
+              <select id="subjectSelect" class="form-control" required>
+                <option value="">-- Select a Subject --</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Charging Point Related">Charging Point Related</option>
+                <option value="Booking Problem">Booking Problem</option>
+                <option value="Technical Support">Technical Support</option>
+                <option value="Partnership">Partnership</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="error-text" id="subjectError">Please select a subject for your message.</span>
+            </div>
+
+            <!-- User Type (Driver / Charging Point Owner) -->
+            <div class="form-group">
+              <label>User Type <span class="req">*</span></label>
+              <div class="user-type-grid">
+                <label class="user-type-option">
+                  <input type="radio" name="userType" value="Driver" checked>
+                  <span class="user-type-label"> EV / Toto Driver</span>
+                </label>
+                <label class="user-type-option">
+                  <input type="radio" name="userType" value="Charging Point Owner">
+                  <span class="user-type-label"> Charging Point Owner</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+              <label for="messageText">Message <span class="req">*</span></label>
+              <textarea id="messageText" class="form-control" placeholder="Write your question, issue, or partnership details here..." required></textarea>
+              <span class="error-text" id="messageError">Please write a message (at least 10 characters).</span>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Message →</button>
+
+            <!-- Dynamic Validation Feedback Banner -->
+            <div class="form-feedback" id="formFeedback" role="alert"></div>
+          </form>
+        </div>
+
+        <!-- Right Column: FAQ Accordion -->
+        <div class="faq-wrapper" id="faq-section">
+          <span class="pill-badge">QUICK ANSWERS</span>
+          <h2 class="card-heading">Frequently Asked Questions</h2>
+          <p class="faq-subtitle">Click on any question below to view how EV SERVICES works for drivers and owners.</p>
+
+          <div class="faq-list" id="faqList">
+            <!-- FAQ 1 -->
+            <div class="faq-item active">
+              <button type="button" class="faq-question" aria-expanded="true">
+                <span>1. How can I find nearby charging points?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Enter your area name or tap <strong>“Use My Location”</strong> on the Home Page or Driver Dashboard. You can filter charging points by availability, hourly rate, and Toto/E-rickshaw compatibility.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>2. Can I book a private charging point?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Yes! Verified homeowners and local shopkeepers list their private 15A sockets and EV chargers on EV SERVICES. Select any available point, pick your preferred date and time slot, and reserve it in advance.
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>3. How can I list my charging point?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Click <strong>“List your point”</strong> or log in and choose <strong>“I am a Charging Point Owner”</strong>. Fill in your charger location, supported vehicle types, hourly price, and available time slots to start earning.
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>4. How can I request emergency charging support?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Click <strong>“Low battery? Send an emergency request”</strong> on the Home Page or open <strong>Emergency Help</strong> in the Driver Dashboard to view instant backup points and call nearby owners directly.
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>5. How can I contact customer support?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                You can reach our support team by filling out the <strong>Send Us a Message</strong> form on this page, emailing <strong>support@evservices.com</strong>, or calling during working hours (Monday – Saturday, 9:00 AM – 6:00 PM).
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       7. MAP / LOCATION SECTION
+       ========================================= -->
+  <section class="map-section" id="our-location">
+    <div class="container">
+      <div class="map-header">
+        <span class="section-tag">REGIONAL HUB</span>
+        <h2 class="card-heading">Our Location</h2>
+        <p>Connecting EV, Toto, and E-rickshaw communities across Bihar and beyond.</p>
+      </div>
+
+      <div class="map-card">
+        <div class="map-visual">
+          <!-- Stylized Clean Map Grid & Roads SVG -->
+          <svg class="roads" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 90 Q 320 130, 600 180 T 1200 240" stroke="#FFFFFF" stroke-width="14"/>
+            <path d="M220 0 Q 310 180, 410 360" stroke="#FFFFFF" stroke-width="12"/>
+            <path d="M840 0 Q 760 180, 710 360" stroke="#FFFFFF" stroke-width="12"/>
+            <path d="M0 265 L 1200 110" stroke="#DCE2D5" stroke-width="8"/>
+            <circle cx="315" cy="142" r="10" fill="#A8EA63" stroke="#152418" stroke-width="2"/>
+            <circle cx="810" cy="195" r="10" fill="#A8EA63" stroke="#152418" stroke-width="2"/>
+          </svg>
+
+          <!-- Center Location Pin Card -->
+          <div class="location-pin-card">
+            <div class="pin-pulse">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Patna, Bihar, India</h3>
+            <p>EV SERVICES Operations & Support Region</p>
+            <span class="demo-map-badge">Demo Location • Exact Street Address Not Listed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       8. FOOTER
+       ========================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <span class="logo-text">EV SERVICES</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+          <a href="#privacy" onclick="showLegalAlert('Privacy Policy')">Privacy Policy</a>
+          <a href="#terms" onclick="showLegalAlert('Terms & Conditions')">Terms & Conditions</a>
+        </div>
+
+        <!-- Social Media Icons -->
+        <div class="social-links">
+          <a href="#facebook" class="social-btn" aria-label="Facebook" title="Facebook">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#instagram" class="social-btn" aria-label="Instagram" title="Instagram">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#twitter" class="social-btn" aria-label="Twitter" title="Twitter">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+            </svg>
+          </a>
+          <a href="#linkedin" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © 2026 EV SERVICES. All rights reserved.</p>
+        <p>Find & Rent EV Point — Patna, Bihar, India (Demo Location)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       9. VANILLA JAVASCRIPT (FORM & FAQ LOGIC)
+       ========================================= -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // 2. Interactive FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('active');
+
+        // Close all items first for clean single-open accordion
+        faqItems.forEach(other => {
+          other.classList.remove('active');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+
+        // Toggle clicked item
+        if (!isOpen) {
+          item.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // 3. Contact Form Validation & Demo Submission
+    const contactForm = document.getElementById('contactForm');
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('emailAddress');
+    const mobileInput = document.getElementById('mobileNumber');
+    const subjectSelect = document.getElementById('subjectSelect');
+    const messageInput = document.getElementById('messageText');
+    const formFeedback = document.getElementById('formFeedback');
+
+    function setFieldState(inputEl, errorElId, isValid) {
+      const errorEl = document.getElementById(errorElId);
+      if (isValid) {
+        inputEl.classList.remove('input-error');
+        errorEl.classList.remove('visible');
+      } else {
+        inputEl.classList.add('input-error');
+        errorEl.classList.add('visible');
+      }
+      return isValid;
+    }
+
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      formFeedback.className = 'form-feedback';
+      formFeedback.textContent = '';
+
+      // Validate Full Name
+      const nameVal = fullNameInput.value.trim();
+      const isNameValid = setFieldState(fullNameInput, 'nameError', nameVal.length >= 2);
+
+      // Validate Email Format
+      const emailVal = emailInput.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const isEmailValid = setFieldState(emailInput, 'emailError', emailPattern.test(emailVal));
+
+      // Validate Indian / 10-digit Mobile Number (strips spaces, +91, dashes)
+      const cleanedMobile = mobileInput.value.replace(/[\s\-+]/g, '').replace(/^91/, '');
+      const mobilePattern = /^[6-9]\d{9}$|^\d{10}$/;
+      const isMobileValid = setFieldState(mobileInput, 'mobileError', mobilePattern.test(cleanedMobile));
+
+      // Validate Subject
+      const isSubjectValid = setFieldState(subjectSelect, 'subjectError', subjectSelect.value !== '');
+
+      // Validate Message
+      const messageVal = messageInput.value.trim();
+      const isMessageValid = setFieldState(messageInput, 'messageError', messageVal.length >= 10);
+
+      // Check overall validity
+      if (!isNameValid || !isEmailValid || !isMobileValid || !isSubjectValid || !isMessageValid) {
+        formFeedback.className = 'form-feedback error';
+        formFeedback.innerHTML = '<strong>Please fix the highlighted errors above</strong> before submitting your message.';
+        return;
+      }
+
+      // Capture selected User Type before resetting
+      const selectedRole = document.querySelector('input[name="userType"]:checked').value;
+      const selectedSubject = subjectSelect.value;
+
+      // Clear form fields
+      contactForm.reset();
+
+      // Show clear demo confirmation message
+      formFeedback.className = 'form-feedback success';
+      formFeedback.innerHTML = `
+        <strong>✓ Thank you, ${nameVal}!</strong> Your inquiry under <em>"${selectedSubject}"</em> (${selectedRole}) has been validated.<br>
+        <small>Note: This is a demo contact form—your message was not actually sent because no backend or email service is connected yet.</small>
+      `;
+    });
+
+    // Clear individual field error live as user types
+    [
+      { el: fullNameInput, err: 'nameError' },
+      { el: emailInput, err: 'emailError' },
+      { el: mobileInput, err: 'mobileError' },
+      { el: subjectSelect, err: 'subjectError' },
+      { el: messageInput, err: 'messageError' }
+    ].forEach(item => {
+      item.el.addEventListener('input', () => {
+        item.el.classList.remove('input-error');
+        document.getElementById(item.err).classList.remove('visible');
+      });
+    });
+
+    function showLegalAlert(section) {
+      alert(section + ' — EV SERVICES protects user privacy and ensures fair, transparent charging slot bookings.');
+    }
+  </script>
+
+</body>
+</html>

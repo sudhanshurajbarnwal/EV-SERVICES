@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Chargers - EV SERVICES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="driver-style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </span>
+      EV SERVICES
+    </a>
+
+    <nav class="nav-links">
+      <a href="driver-dashboard.html">Dashboard</a>
+      <a href="find-chargers.html" class="active">Find Chargers</a>
+      <a href="my-bookings.html">My Bookings</a>
+      <a href="emergency-charging.html" class="nav-emergency">Emergency Help</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="driver-dashboard.html" class="btn-location">← Back to Dashboard</a>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="welcome-section">
+      <span class="mode-badge">EXPLORE CHARGING NETWORK</span>
+      <h1 class="welcome-title">Find Nearby Charging Points</h1>
+      <p class="welcome-subtitle" style="margin-bottom: 20px;">Compare prices, check socket compatibility, and reserve a slot near you.</p>
+
+      <div class="search-bar-box">
+        <div class="search-input-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search by area, landmark, or charger name..." onkeyup="applyFilters()">
+        </div>
+        <div class="search-actions">
+          <select id="typeFilter" class="btn-location" onchange="applyFilters()">
+            <option value="all">All Vehicles</option>
+            <option value="toto">Toto / E-Rickshaw</option>
+            <option value="2w">2-Wheeler EV</option>
+          </select>
+          <button type="button" class="btn-search-submit" onclick="applyFilters()">Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nearby-section">
+      <div class="section-header">
+        <div>
+          <div class="title-with-tag">
+            <h2>All Charging Stations</h2>
+            <span class="demo-tag">Sample / Demo Data</span>
+          </div>
+          <p class="section-sub">Showing verified charging points sorted by distance.</p>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="filter-pill active" onclick="setAvailFilter('all', this)">All</button>
+          <button type="button" class="filter-pill" onclick="setAvailFilter('Available', this)">Available Now</button>
+        </div>
+      </div>
+
+      <div class="chargers-grid" id="allChargersGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="driver-dashboard.html">Dashboard</a>
+        <a href="emergency-charging.html">Emergency Help</a>
+        <a href="my-bookings.html">My Bookings</a>
+        <a href="charging-history.html">Charging History</a>
+      </div>
+      <p class="copyright">© 2026 EV SERVICES. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const stations = [
+      { id: "CP-101", name: "Sharma Home EV & Toto Point", location: "Station Road, Near Bus Stand", distance: "0.8 km", price: "₹35 / hr", status: "Available", compatibility: "E-Rickshaw / Toto (15A & 3-Pin)", category: "toto", rating: "4.8 (42)" },
+      { id: "CP-102", name: "GreenVolt E-Rickshaw Hub", location: "Bypass Crossing, Market Yard", distance: "1.4 km", price: "₹45 / hr", status: "Available", compatibility: "All EVs, Toto & E-Cargo (3.3kW)", category: "toto", rating: "4.9 (68)" },
+      { id: "CP-103", name: "Gupta General Store Charger", location: "Gandhi Nagar Main Lane", distance: "2.1 km", price: "₹30 / hr", status: "Unavailable", compatibility: "Electric Scooter & Toto (15A Socket)", category: "toto", rating: "4.5 (19)" },
+      { id: "CP-104", name: "City Plaza EV Socket", location: "Civil Lines, Block B", distance: "2.9 km", price: "₹50 / hr", status: "Available", compatibility: "2-Wheeler EV & Car (Type-2)", category: "2w", rating: "4.7 (31)" },
+      { id: "CP-105", name: "Verma Auto Works Point", location: "NH-20 Highway Junction", distance: "3.4 km", price: "₹40 / hr", status: "Available", compatibility: "Toto / E-Rickshaw Fast Plug", category: "toto", rating: "4.6 (25)" },
+      { id: "CP-106", name: "EcoCharge Community Bay", location: "Rajendra Nagar Park Gate", distance: "4.0 km", price: "₹38 / hr", status: "Available", compatibility: "2-Wheeler & E-Rickshaw (15A)", category: "2w", rating: "4.8 (54)" }
+    ];
+
+    let availFilter = 'all';
+
+    function renderList(data) {
+      const grid = document.getElementById('allChargersGrid');
+      grid.innerHTML = data.map(p => `
+        <article class="charger-card">
+          <div class="charger-card-top">
+            <span class="status-badge ${p.status === 'Available' ? 'status-available' : 'status-unavailable'}">
+              <span class="dot"></span> ${p.status}
+            </span>
+            <span class="rating-badge">★ ${p.rating}</span>
+          </div>
+          <h3 class="charger-name">${p.name}</h3>
+          <p class="charger-loc">${p.location} • <strong>${p.distance} away</strong></p>
+          <div class="charger-meta">
+            <div class="meta-item">
+              <span class="meta-label">COMPATIBILITY</span>
+              <span class="meta-value">${p.compatibility}</span>
+            </div>
+            <div class="meta-item price-box">
+              <span class="meta-label">RATE</span>
+              <span class="meta-price">${p.price}</span>
+            </div>
+          </div>
+          <button type="button" class="btn-details" onclick="openDetails('${p.id}', '${p.name}')">View Details →</button>
+        </article>
+      `).join('');
+    }
+
+    function setAvailFilter(val, btn) {
+      availFilter = val;
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const type = document.getElementById('typeFilter').value;
+      const filtered = stations.filter(s => {
+        const matchText = s.name.toLowerCase().includes(q) || s.location.toLowerCase().includes(q);
+        const matchType = type === 'all' || s.category === type;
+        const matchAvail = availFilter === 'all' || s.status === availFilter;
+        return matchText && matchType && matchAvail;
+      });
+      renderList(filtered);
+    }
+
+    function openDetails(id, name) {
+      localStorage.setItem('selected_charger_id', id);
+      localStorage.setItem('selected_charger_name', name);
+      window.location.href = `charger-details.html?id=${encodeURIComponent(id)}`;
+    }
+
+    renderList(stations);
+  </script>
+</body>
+</html>

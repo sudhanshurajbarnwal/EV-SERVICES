@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Role - EV SERVICES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="role.css">
+</head>
+<body>
+
+  <!-- 1. Header Navigation -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </span>
+      EV SERVICES
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-profile">
+      <button class="profile-btn" id="profileBtn" aria-label="User Profile" title="Account Profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Main Section with Subtle EV Background Pattern -->
+  <main class="main-wrapper">
+    <!-- Subtle Background EV Plug/Circuit Illustration -->
+    <div class="bg-illustration" aria-hidden="true">
+      <svg width="420" height="420" viewBox="0 0 24 24" fill="none" stroke="#152418" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v6m-4-4v4m8-4v4M6 8h12v5a6 6 0 0 1-12 0V8z"/>
+        <path d="M12 19v3"/>
+        <circle cx="12" cy="12" r="10" stroke-dasharray="2 3"/>
+      </svg>
+    </div>
+
+    <div class="container">
+      <!-- Page Heading -->
+      <div class="hero-header">
+        <span class="step-badge">STEP 2 OF 2 • ACCOUNT SETUP</span>
+        <h1 class="main-title">Welcome to EV SERVICES</h1>
+        <p class="main-subtitle">Find charging points or earn by renting your charging facility.</p>
+      </div>
+
+      <!-- 3. Role Selection Cards -->
+      <div class="cards-grid">
+        
+        <!-- Card 1: EV Driver -->
+        <article class="role-card driver-card">
+          <div class="card-top">
+            <span class="role-pill driver-pill">FOR DRIVERS & TOTO OPERATORS</span>
+            <!-- Custom E-Rickshaw / EV Charging Illustration -->
+            <div class="illustration-box driver-illus">
+              <svg width="72" height="72" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="12" width="64" height="56" rx="16" fill="#E8EDE0"/>
+                <!-- EV / E-Rickshaw Silhouette -->
+                <path d="M22 46H56V34C56 30.6863 53.3137 28 50 28H30L24 36V46Z" fill="#152418"/>
+                <rect x="31" y="31" width="10" height="7" rx="1.5" fill="#A8EA63"/>
+                <rect x="43" y="31" width="9" height="7" rx="1.5" fill="#A8EA63"/>
+                <circle cx="29" cy="48" r="5" fill="#152418" stroke="#F7F7F2" stroke-width="2"/>
+                <circle cx="50" cy="48" r="5" fill="#152418" stroke="#F7F7F2" stroke-width="2"/>
+                <!-- Lightning Bolt -->
+                <path d="M42 17L36 25H41L39 32L45 24H40L42 17Z" fill="#152418"/>
+              </svg>
+            </div>
+          </div>
+
+          <h2 class="card-title">I am an EV Driver</h2>
+          <p class="card-desc">
+            Find nearby charging stations, check charger availability, compare prices, and book charging slots easily.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="check-icon driver-check">✓</span>
+              Find Nearby Charging Points
+            </li>
+            <li>
+              <span class="check-icon driver-check">✓</span>
+              Emergency Charging Support
+            </li>
+            <li>
+              <span class="check-icon driver-check">✓</span>
+              Check Price and Availability
+            </li>
+            <li>
+              <span class="check-icon driver-check">✓</span>
+              Manage My Bookings
+            </li>
+          </ul>
+
+          <button type="button" class="btn-role btn-driver" onclick="selectRole('driver')">
+            Continue as Driver
+            <span class="arrow">→</span>
+          </button>
+        </article>
+
+        <!-- Card 2: Charging Point Owner -->
+        <article class="role-card owner-card">
+          <div class="card-top">
+            <span class="role-pill owner-pill">FOR HOMES, SHOPS & HOSTS</span>
+            <!-- Custom Charging Station / Shop Owner Illustration -->
+            <div class="illustration-box owner-illus">
+              <svg width="72" height="72" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="12" width="64" height="56" rx="16" fill="#E6EFFA"/>
+                <!-- Charging Station Pillar -->
+                <rect x="26" y="22" width="20" height="32" rx="4" fill="#1D4ED8"/>
+                <rect x="30" y="27" width="12" height="8" rx="1.5" fill="#93C5FD"/>
+                <path d="M37 38L33 44H36.5L35 49L39 43H35.5L37 38Z" fill="#FFFFFF"/>
+                <!-- Charging Cable & Plug -->
+                <path d="M46 36H51C53.2091 36 55 37.7909 55 40V46C55 48.2091 53.2091 50 51 50H49" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="22" y="54" width="28" height="4" rx="2" fill="#1E3A8A"/>
+              </svg>
+            </div>
+          </div>
+
+          <h2 class="card-title">I am a Charging Point Owner</h2>
+          <p class="card-desc">
+            List your private charging facility, set rental prices, manage available time slots, and earn extra income.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="check-icon owner-check">✓</span>
+              Add Charging Point
+            </li>
+            <li>
+              <span class="check-icon owner-check">✓</span>
+              Set Price and Time Slots
+            </li>
+            <li>
+              <span class="check-icon owner-check">✓</span>
+              Manage Booking Requests
+            </li>
+            <li>
+              <span class="check-icon owner-check">✓</span>
+              Track Earnings
+            </li>
+          </ul>
+
+          <button type="button" class="btn-role btn-owner" onclick="selectRole('owner')">
+            Continue as Owner
+            <span class="arrow">→</span>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="#support">Contact Support</a>
+        <a href="#about">About Us</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms & Conditions</a>
+      </div>
+      <p class="copyright">© 2026 EV SERVICES. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Navigation & Role Storage -->
+  <script>
+    function selectRole(role) {
+      // Save chosen role in localStorage for future dashboard use
+      localStorage.setItem('ev_user_role', role);
+
+      if (role === 'driver') {
+        // Navigate to Driver Dashboard (placeholder route)
+        localStorage.setItem("role","driver");
+        window.location.href = 'driver-dashboard.html';
+      } else if (role === 'owner') {
+        // Navigate to Owner Dashboard (placeholder route)
+        localStorage.setItem("role","owner");
+        window.location.href = 'owner-dashboard.html';
+      }
+    }
+
+    // Optional profile button quick feedback
+    document.getElementById('profileBtn').addEventListener('click', () => {
+      alert('Logged in as EV Services Member. Select a role below to continue.');
+    });
+  </script>
+</body>
+</html>
